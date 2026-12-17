@@ -381,3 +381,48 @@ body {
     font-size: 27px;
   }
 }
+.social_links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.social_links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.social_links a:hover {
+  transform: translateY(-3px);
+  background-color: #d4af37; /* change to your accent color */
+  color: #111111;
+}
+
+.social_links svg {
+  width: 20px;
+  height: 20px;
+}
+.social_links a[aria-label="TikTok"]:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+.social_links a[aria-label="WhatsApp"]:hover {
+  background-color: #25d366;
+  color: #ffffff;
+}
+.social_links a[aria-label="YouTube"]:hover {
+  background-color: #ff0000;
+  color: #ffffff;
+}
