@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE GENTLE MEN</title>
+    <link rel="stylesheet" href="THE GENTLE MEN.css" />
+    <link rel="shortcut icon" href="logo.png" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="logo.png" alt="THE GENTLE MEN" />
+        <div class="logo_divider"></div>
+        <h2>The Gentle Men</h2>
+      </div>
+
+      <nav class="navigation">
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#community">Our Community</a></li>
+          <li><a href="#wellbeing">Men's Wellbeing</a></li>
+          <li><a href="#growth">Growth & Lifestyle</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" aria-label="open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <section class="hero" id="home">
+      <div class="hero_content">
+        <p class="hero_tagline">A SPACE FOR MEN TO GROW</p>
+        <h1>Beyond the Man. <br />For the Man</h1>
+        <p class="hero_description">
+          A platform dedicated to supporting, empowering and inspiring men
+          through meaningful conversations, personal growth and community
+        </p>
+        <div class="hero_buttons">
+          <a href="#community" class="btn btn-primary"
+            >Discover Our Community</a
+          >
+          <a href="#about" class="btn btn-secondary">Our Mission</a>
+        </div>
+      </div>
+    </section>
+    <section class="purpose" id="communnity">
+      <div class="section_heading">
+        <p class="section_tagline">WHY WE EXIST</p>
+        <h2>A Place Where Men Can Be More</h2>
+        <p>
+          Every man deserves a space where he can be heard, supported and
+          encouraged to become better.
+        </p>
+      </div>
+      <div class="purpose_cards">
+        <div class="purpose_card">
+          <h3>A Space To Be Heard</h3>
+          <p>
+            A place for honest conversations, understanding and encouragemen.
+          </p>
+        </div>
+        <div class="purpose_card">
+          <h3>A Community to Belong</h3>
+          <p>Building meaningful connections and a culture of mutual support</p>
+        </div>
+        <div class="purpose_card">
+          <h3>An Opportunity to Grow</h3>
+          <p>
+            Encouraging personal development, confidence and positive change
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="values" id="wellbeing">
+      <div class="section_heading">
+        <p class="section_tagline">OUR FOCUS</p>
+        <h2>What We Stand For</h2>
+      </div>
+      <div class="values_grid">
+        <div class="value_card">
+          <h3>Mental & Emotional Wellbeing</h3>
+          <p>
+            Promoting emotional awareness, mental wellness and healthy
+            conversations
+          </p>
+        </div>
+        <div class="value_card">
+          <h3>Personal Growth</h3>
+          <p>
+            Encouraging learning, confidence, discipline and self-development.
+          </p>
+        </div>
+        <div class="value_card">
+          <h3>Relationship & Brotherhood</h3>
+          <p>
+            Exploring healthy relationships, respect and meaningful connections
+          </p>
+        </div>
+        <div class="value_card">
+          <h3>Lifestyle, Groomiong & Style</h3>
+          <p>
+            Sharing ideas that support intentional living and personal
+            expressions
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="growth" id="growth">
+      <p class="section_tagline">A THOUGHT TO REMEMBER</p>
+      <h2>
+        Strength isn't the absence of vulnerability. Growth doesn't have to be a
+        lonely journey.
+      </h2>
+      <p>You don't have to figure everything out alone</p>
+    </section>
+    <section class="about" id="about">
+      <p class="section_tagline">ABOUT THE GENTLE MEN</p>
+      <h2>Redefining Strength. Encouraging Growth.</h2>
+      <p>
+        The Gentle Men is a men's lifestyle and empowerment platform committed
+        to providing information, encouragement and resources that help men
+        navigate life with confidence and purpose
+      </p>
+    </section>
+    <section class="contact" id="contact">
+      <h2>Every Man Deserves a Place to Grow.</h2>
+      <p>
+        Be part of a conversation that encourages growth, understanding and
+        positive change.
+      </p>
+      <a href="mailto:hello@thegentlemen.com" class="btn btn_primary">
+        Get in touch
+      </a>
+    </section>
+    <footer class="footer">
+      <h3>The Gentle Men</h3>
+      <p>Beyond the Man. For the Man</p>
+      <p>&copy; 2026 The Gentle Men. All rights reserved.</p>
+    </footer>
+  </body>
+  <script>
+    const hamburger = document.querySelector(".hamburger");
+    const navigation = document.querySelector(".navigation");
+    function closeMenu() {
+      navigation.classList.remove("show");
+      hamburger.setAttribute("aria-expanded", "false");
+    }
+
+    hamburger.addEventListener("click", function (event) {
+      event.stopPropagation();
+      navigation.classList.toggle("show");
+
+      const isOpen = navigation.classList.contains("show");
+
+      hamburger.setAttribute("aria-expanded", isOpen);
+    });
+    document.addEventListener("click", function (event) {
+      if (
+        !navigation.contains(event.target) &&
+        !hamburger.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+    navigation.querySelectorALL("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+  </script>
+</html>
